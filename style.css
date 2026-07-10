@@ -1,0 +1,745 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#dfefff;
+    overflow:hidden;
+    font-family:sans-serif;
+}
+
+/* ===========================
+   SCENE
+=========================== */
+
+.scene{
+    width:100vw;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+
+/* ===========================
+   SKY
+=========================== */
+
+.sky{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to bottom,
+        #7ec8ff 0%,
+        #aee4ff 55%,
+        #dff6ff 100%
+    );
+}
+
+/* ===========================
+   GROUND
+=========================== */
+
+.ground{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:180px;
+
+    background:linear-gradient(
+        to bottom,
+        #5cc05c,
+        #3b963b
+    );
+}
+
+/* ===========================
+   CLOUDS
+=========================== */
+
+.cloud{
+    position:absolute;
+    width:140px;
+    height:50px;
+
+    background:white;
+
+    border-radius:50px;
+
+    opacity:.95;
+
+    animation:floatCloud 28s linear infinite;
+}
+
+.cloud::before{
+    content:"";
+
+    position:absolute;
+
+    width:60px;
+    height:60px;
+
+    background:white;
+
+    border-radius:50%;
+
+    top:-28px;
+    left:18px;
+}
+
+.cloud::after{
+    content:"";
+
+    position:absolute;
+
+    width:70px;
+    height:70px;
+
+    background:white;
+
+    border-radius:50%;
+
+    top:-35px;
+    right:18px;
+}
+
+/* Cloud positions */
+
+.cloud1{
+    top:90px;
+    left:-180px;
+}
+
+.cloud2{
+    top:180px;
+    left:-450px;
+
+    animation-duration:40s;
+}
+
+/* ===========================
+   PIKACHU CONTAINER
+=========================== */
+
+.pikachu{
+
+    position:absolute;
+
+    left:50%;
+    bottom:120px;
+
+    transform:translateX(-50%);
+
+    animation:floatPikachu 3s ease-in-out infinite;
+}
+
+/* ===========================
+   SHADOW
+=========================== */
+
+.shadow{
+
+    position:absolute;
+
+    width:180px;
+    height:35px;
+
+    background:rgba(0,0,0,.18);
+
+    border-radius:50%;
+
+    top:380px;
+    left:-20px;
+
+    filter:blur(6px);
+
+    animation:shadowMove 3s ease-in-out infinite;
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes floatCloud{
+
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(140vw);
+    }
+
+}
+
+@keyframes floatPikachu{
+
+    0%{
+        transform:translateX(-50%) translateY(0);
+    }
+
+    50%{
+        transform:translateX(-50%) translateY(-10px);
+    }
+
+    100%{
+        transform:translateX(-50%) translateY(0);
+    }
+
+}
+
+@keyframes shadowMove{
+
+    0%{
+        transform:scale(1);
+        opacity:.20;
+    }
+
+    50%{
+        transform:scale(.9);
+        opacity:.12;
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:.20;
+    }
+
+}
+/* ===================================
+   PIKACHU HEAD
+=================================== */
+
+.head{
+    position:relative;
+    width:260px;
+    height:230px;
+    background:#FFD93D;
+    border:4px solid #222;
+    border-radius:48%;
+    z-index:5;
+}
+
+/* ===================================
+   EARS
+=================================== */
+
+.ear{
+    position:absolute;
+    width:55px;
+    height:150px;
+    background:#FFD93D;
+    border:4px solid #222;
+    border-radius:40px;
+    top:-120px;
+    z-index:1;
+}
+
+.left-ear{
+    left:35px;
+    transform:rotate(-28deg);
+}
+
+.right-ear{
+    right:35px;
+    transform:rotate(28deg);
+}
+
+.tip{
+    width:100%;
+    height:45px;
+    background:#222;
+    border-radius:40px 40px 0 0;
+}
+
+/* ===================================
+   EYES
+=================================== */
+
+.eye{
+    position:absolute;
+    width:34px;
+    height:34px;
+    background:#222;
+    border-radius:50%;
+    top:70px;
+}
+
+.left-eye{
+    left:55px;
+}
+
+.right-eye{
+    right:55px;
+}
+
+.shine{
+    width:10px;
+    height:10px;
+    background:white;
+    border-radius:50%;
+    margin:7px;
+}
+
+/* ===================================
+   NOSE
+=================================== */
+
+.nose{
+    position:absolute;
+    width:14px;
+    height:10px;
+    background:#222;
+    border-radius:50%;
+    top:110px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* ===================================
+   CHEEKS
+=================================== */
+
+.cheek{
+    position:absolute;
+    width:52px;
+    height:52px;
+    background:#ff5050;
+    border:3px solid #222;
+    border-radius:50%;
+    top:125px;
+    transition:.3s;
+}
+
+.left-cheek{
+    left:18px;
+}
+
+.right-cheek{
+    right:18px;
+}
+
+.head:hover .cheek{
+    box-shadow:0 0 25px red;
+}
+
+/* ===================================
+   MOUTH
+=================================== */
+
+.mouth{
+    position:absolute;
+    width:70px;
+    height:40px;
+    border-bottom:4px solid #222;
+    border-radius:0 0 80px 80px;
+    left:50%;
+    top:135px;
+    transform:translateX(-50%);
+    overflow:hidden;
+}
+
+.tongue{
+    position:absolute;
+    width:36px;
+    height:20px;
+    background:#ff7da8;
+    border-radius:50%;
+    bottom:-4px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* ===================================
+   BLINK ANIMATION
+=================================== */
+
+.eye{
+    animation:blink 5s infinite;
+}
+
+@keyframes blink{
+
+    0%,92%,100%{
+        transform:scaleY(1);
+    }
+
+    94%,96%{
+        transform:scaleY(0.1);
+    }
+
+}
+/* ===================================
+   BODY
+=================================== */
+
+.body{
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:#FFD93D;
+    border:4px solid #222;
+    border-radius:45% 45% 40% 40%;
+    left:50%;
+    top:180px;
+    transform:translateX(-50%);
+    z-index:2;
+}
+
+/* ===================================
+   ARMS
+=================================== */
+
+.arm{
+    position:absolute;
+    width:42px;
+    height:95px;
+    background:#FFD93D;
+    border:4px solid #222;
+    border-radius:40px;
+    top:20px;
+}
+
+.left-arm{
+    left:-20px;
+    transform:rotate(28deg);
+}
+
+.right-arm{
+    right:-20px;
+    transform:rotate(-28deg);
+}
+
+/* ===================================
+   FEET
+=================================== */
+
+.foot{
+    position:absolute;
+    width:55px;
+    height:75px;
+    background:#FFD93D;
+    border:4px solid #222;
+    border-radius:45%;
+    bottom:-35px;
+}
+
+.left-foot{
+    left:25px;
+    transform:rotate(-12deg);
+}
+
+.right-foot{
+    right:25px;
+    transform:rotate(12deg);
+}
+
+/* ===================================
+   TAIL
+=================================== */
+
+.tail{
+    position:absolute;
+    width:34px;
+    height:170px;
+    background:#FFD93D;
+    border:4px solid #222;
+
+    left:200px;
+    top:120px;
+
+    transform:rotate(25deg);
+
+    z-index:1;
+
+    clip-path:polygon(
+        0% 100%,
+        100% 100%,
+        100% 75%,
+        55% 75%,
+        55% 50%,
+        100% 50%,
+        100% 25%,
+        35% 25%,
+        35% 0%,
+        0% 0%
+    );
+}
+
+/* Brown tail base */
+
+.tail::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+    height:30px;
+
+    background:#8B5A2B;
+
+    bottom:0;
+}
+
+/* ===================================
+   FLOATING EFFECT
+=================================== */
+
+.body,
+.head,
+.tail{
+
+    animation:floatParts 3s ease-in-out infinite;
+
+}
+
+@keyframes floatParts{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-6px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+/* ===================================
+   ARM WAVE
+=================================== */
+
+.right-arm{
+
+    transform-origin:top center;
+
+    animation:wave 2s infinite;
+
+}
+
+@keyframes wave{
+
+    0%{
+        transform:rotate(-28deg);
+    }
+
+    50%{
+        transform:rotate(-10deg);
+    }
+
+    100%{
+        transform:rotate(-28deg);
+    }
+
+}
+/* ===================================
+   SUN
+=================================== */
+
+.sun{
+    position:absolute;
+    width:120px;
+    height:120px;
+    background:#FFD54F;
+    border-radius:50%;
+    top:50px;
+    right:70px;
+    box-shadow:0 0 40px rgba(255,213,79,.8);
+}
+
+/* ===================================
+   FLOWERS
+=================================== */
+
+.flower{
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:#ff69b4;
+    border-radius:50%;
+}
+
+.flower::before,
+.flower::after{
+    content:"";
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:#ff69b4;
+    border-radius:50%;
+}
+
+.flower::before{
+    left:-10px;
+}
+
+.flower::after{
+    left:10px;
+}
+
+.flower1{
+    bottom:80px;
+    left:120px;
+}
+
+.flower2{
+    bottom:110px;
+    right:150px;
+}
+
+.flower3{
+    bottom:60px;
+    left:320px;
+}
+
+/* ===================================
+   SPARKLES
+=================================== */
+
+.sparkle{
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:white;
+    transform:rotate(45deg);
+    animation:twinkle 1.8s infinite alternate;
+}
+
+.sparkle::before,
+.sparkle::after{
+    content:"";
+    position:absolute;
+    background:white;
+}
+
+.sparkle::before{
+    width:2px;
+    height:16px;
+    left:3px;
+    top:-4px;
+}
+
+.sparkle::after{
+    width:16px;
+    height:2px;
+    left:-4px;
+    top:3px;
+}
+
+.s1{
+    top:100px;
+    left:35%;
+}
+
+.s2{
+    top:170px;
+    right:32%;
+}
+
+.s3{
+    top:220px;
+    left:20%;
+}
+
+@keyframes twinkle{
+
+    from{
+        transform:rotate(45deg) scale(.7);
+        opacity:.5;
+    }
+
+    to{
+        transform:rotate(45deg) scale(1.2);
+        opacity:1;
+    }
+
+}
+
+/* ===================================
+   EAR WIGGLE
+=================================== */
+
+.left-ear{
+
+    animation:leftEar 2.5s infinite;
+
+}
+
+.right-ear{
+
+    animation:rightEar 2.5s infinite;
+
+}
+
+@keyframes leftEar{
+
+    0%,100%{
+        transform:rotate(-28deg);
+    }
+
+    50%{
+        transform:rotate(-20deg);
+    }
+
+}
+
+@keyframes rightEar{
+
+    0%,100%{
+        transform:rotate(28deg);
+    }
+
+    50%{
+        transform:rotate(20deg);
+    }
+
+}
+
+/* ===================================
+   HOVER EFFECT
+=================================== */
+
+.pikachu:hover{
+
+    transform:translateX(-50%) scale(1.05);
+
+    transition:.4s;
+
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media(max-width:768px){
+
+    .pikachu{
+
+        transform:translateX(-50%) scale(.75);
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .pikachu{
+
+        transform:translateX(-50%) scale(.58);
+
+    }
+
+}
